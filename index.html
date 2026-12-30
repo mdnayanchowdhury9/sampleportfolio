@@ -1239,6 +1239,32 @@ a.social:hover{
 .review__who strong{font-family:var(--font-display);font-size:15px}
 .review__who span{font-size:12.5px;color:var(--text-secondary)}
 .review__meta{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-secondary)}
+
+/* --- reviews slider --- */
+.reviews-slider{position:relative;max-width:920px;margin:0 auto;outline-offset:6px}
+.reviews-slider__viewport{overflow:hidden;border-radius:var(--radius-lg);touch-action:pan-y}
+.reviews-slider__track{display:flex;transition:transform .65s var(--ease);will-change:transform}
+.review--slide{flex:0 0 100%;min-width:0;margin:0;padding:clamp(30px,5vw,52px);gap:22px;justify-content:center;min-height:340px}
+.review--slide:hover{transform:none}
+.review--slide blockquote{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.75;color:var(--text-primary);flex:none}
+.review--slide .review__who{flex-direction:row;align-items:center;gap:16px}
+.review__avatar{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,hsl(var(--hue,258) 72% 52%),hsl(calc(var(--hue,258) + 45) 78% 42%));border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 30px -12px hsl(var(--hue,258) 80% 50% / .8)}
+.review__person{display:flex;flex-direction:column;gap:3px;min-width:0}
+.review__person strong{font-family:var(--font-display);font-size:16px}
+.review__person span{font-size:13px;color:var(--text-secondary)}
+.reviews-slider__controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.reviews-slider__btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--border-strong);background:rgba(23,28,42,.7);color:var(--text-primary);font-size:19px;cursor:pointer;transition:border-color .3s,background .3s,transform .3s}
+.reviews-slider__btn:hover{border-color:var(--accent-secondary);background:var(--accent-soft);transform:translateY(-2px)}
+.reviews-slider__dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.reviews-slider__dot{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.22);cursor:pointer;transition:width .35s var(--ease),background .35s}
+.reviews-slider__dot.is-active{width:28px;background:var(--accent-grad)}
+.reviews-slider__counter{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--text-secondary);min-width:52px;text-align:center}
+.reviews-slider__progress{height:2px;background:rgba(255,255,255,.08);border-radius:2px;margin:16px auto 0;max-width:420px;overflow:hidden}
+.reviews-slider__progress span{display:block;height:100%;width:0;background:var(--accent-grad)}
+.reviews-slider__progress span.is-running{animation:reviewProgress 5s linear forwards}
+.reviews-slider.is-paused .reviews-slider__progress span{animation-play-state:paused}
+@keyframes reviewProgress{from{width:0}to{width:100%}}
+@media(max-width:640px){.review--slide{min-height:0;padding:26px 22px}.review__avatar{width:48px;height:48px;font-size:16px}.reviews-slider__controls{gap:12px}.reviews-slider__counter{display:none}}
 </style>
 </head>
 <body>
@@ -1520,67 +1546,78 @@ a.social:hover{
         </div>
         <p class="section-intro reveal">Reviews from web development, UI/UX, security, design and marketing projects.</p>
       </div>
-      <div class="reviews__grid">
-          <article class="review reveal">
+      <div class="reviews-slider reveal" id="reviews-slider" role="region" aria-roledescription="carousel" aria-label="Client reviews" tabindex="0">
+        <div class="reviews-slider__viewport">
+          <div class="reviews-slider__track">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="1 of 12: Tanvir Ahmed" style="--hue:258">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;Nayan built our entire web platform from scratch using Laravel and MySQL. The code is clean, pages load incredibly fast, and his analytical approach helped us solve complex backend bottlenecks early on. Easily one of the most reliable developers we&#x27;ve worked with.&rdquo;</blockquote>
-            <div class="review__who"><strong>Tanvir Ahmed</strong><span>Founder, TechVision BD</span><span class="review__meta">Custom Laravel Web Application &amp; MySQL Optimization · November 2026</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">TA</span><div class="review__person"><strong>Tanvir Ahmed</strong><span>Founder, TechVision BD</span><span class="review__meta">Custom Laravel Web Application &amp; MySQL Optimization · November 2026</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="2 of 12: Sarah Jenkins" style="--hue:210">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;We hired Nayan to audit our site&#x27;s SEO and configure Google Analytics alongside our Google Ads campaigns. Within two months, our organic traffic climbed steadily and our ad spend started converting much better.&rdquo;</blockquote>
-            <div class="review__who"><strong>Sarah Jenkins</strong><span>Marketing Lead, BrightPath Digital (UK)</span><span class="review__meta">Technical SEO, Google Ads &amp; Analytics Setup · October 2025</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">SJ</span><div class="review__person"><strong>Sarah Jenkins</strong><span>Marketing Lead, BrightPath Digital (UK)</span><span class="review__meta">Technical SEO, Google Ads &amp; Analytics Setup · October 2025</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="3 of 12: Rakibul Hasan" style="--hue:160">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;Nayan handled everything for Tourism BD—from the UI/UX design and full-stack development to the final security audit. He delivered a fast, responsive platform that showcases destinations across Bangladesh cleanly on both desktop and mobile.&rdquo;</blockquote>
-            <div class="review__who"><strong>Rakibul Hasan</strong><span>Managing Director, Tourism BD</span><span class="review__meta">Tourism BD — Web Design, UI/UX &amp; Security Audit · September 2025</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">RH</span><div class="review__person"><strong>Rakibul Hasan</strong><span>Managing Director, Tourism BD</span><span class="review__meta">Tourism BD — Web Design, UI/UX &amp; Security Audit · September 2025</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="4 of 12: David Miller" style="--hue:20">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;His security audit caught two critical vulnerabilities before our public launch. Nayan delivered a structured, evidence-based report with clear remediation steps and re-tested everything until it was completely locked down.&rdquo;</blockquote>
-            <div class="review__who"><strong>David Miller</strong><span>Co-Founder, NovaGrid Solutions (USA)</span><span class="review__meta">Penetration Testing &amp; Security Hardening · August 2024</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">DM</span><div class="review__person"><strong>David Miller</strong><span>Co-Founder, NovaGrid Solutions (USA)</span><span class="review__meta">Penetration Testing &amp; Security Hardening · August 2024</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="5 of 12: Farzana Yasmin" style="--hue:330">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;From vector logos in Illustrator to product packaging and social media graphics in Photoshop, Nayan gave our brand a cohesive, polished look. He listened carefully to our feedback and delivered right on schedule.&rdquo;</blockquote>
-            <div class="review__who"><strong>Farzana Yasmin</strong><span>Owner, Craft &amp; Loom</span><span class="review__meta">Brand Identity, Logo &amp; Packaging Design · July 2024</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">FY</span><div class="review__person"><strong>Farzana Yasmin</strong><span>Owner, Craft &amp; Loom</span><span class="review__meta">Brand Identity, Logo &amp; Packaging Design · July 2024</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="6 of 12: Kamrul Islam" style="--hue:190">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;We needed a snappy frontend connected to a scalable Node.js and Express backend. Nayan built reusable React components and documented the API endpoints cleanly, making handoff effortless for our internal team.&rdquo;</blockquote>
-            <div class="review__who"><strong>Kamrul Islam</strong><span>Product Manager, ShopEase BD</span><span class="review__meta">React Frontend &amp; Node.js / Express API Integration · June 2023</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">KI</span><div class="review__person"><strong>Kamrul Islam</strong><span>Product Manager, ShopEase BD</span><span class="review__meta">React Frontend &amp; Node.js / Express API Integration · June 2023</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="7 of 12: Elena Rostova" style="--hue:280">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;Our old dashboard was confusing for new users. Nayan completely redesigned the user flows and delivered a clean, scalable UI/UX system that cut onboarding time in half.&rdquo;</blockquote>
-            <div class="review__who"><strong>Elena Rostova</strong><span>Operations Director, MedCore Portal (Cyprus)</span><span class="review__meta">UI/UX Redesign &amp; Design System · May 2023</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">ER</span><div class="review__person"><strong>Elena Rostova</strong><span>Operations Director, MedCore Portal (Cyprus)</span><span class="review__meta">UI/UX Redesign &amp; Design System · May 2023</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="8 of 12: Mahmudul Haque" style="--hue:140">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;Nayan built our WordPress site with custom layouts and zero bloat. It&#x27;s responsive, easy for our staff to update, and passes every mobile performance check smoothly.&rdquo;</blockquote>
-            <div class="review__who"><strong>Mahmudul Haque</strong><span>CEO, SkillByte Academy</span><span class="review__meta">Custom WordPress Website &amp; Speed Optimization · April 2022</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">MH</span><div class="review__person"><strong>Mahmudul Haque</strong><span>CEO, SkillByte Academy</span><span class="review__meta">Custom WordPress Website &amp; Speed Optimization · April 2022</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="9 of 12: Nafisa Anjum" style="--hue:95">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;Combining a crisp landing page with targeted social media marketing made a huge difference for our launch. Nayan understands both design and how to turn visitors into actual customers.&rdquo;</blockquote>
-            <div class="review__who"><strong>Nafisa Anjum</strong><span>Head of Growth, GreenLeaf Organics</span><span class="review__meta">Social Media Marketing &amp; Conversion Landing Page · March 2021</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">NA</span><div class="review__person"><strong>Nafisa Anjum</strong><span>Head of Growth, GreenLeaf Organics</span><span class="review__meta">Social Media Marketing &amp; Conversion Landing Page · March 2021</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="10 of 12: Arifur Rahman" style="--hue:35">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;We brought Nayan in to refactor our legacy PHP codebase and run a security review. He stabilized our database queries, patched outdated endpoints, and improved overall uptime immediately.&rdquo;</blockquote>
-            <div class="review__who"><strong>Arifur Rahman</strong><span>Founder, FinTrack Local</span><span class="review__meta">Full-Stack PHP Development &amp; Security Review · February 2020</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">AR</span><div class="review__person"><strong>Arifur Rahman</strong><span>Founder, FinTrack Local</span><span class="review__meta">Full-Stack PHP Development &amp; Security Review · February 2020</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="11 of 12: Marcus Vance" style="--hue:300">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;Nayan designed a sharp set of promotional flyers and social media ad creatives that stood out immediately in our feeds. Great eye for typography, spacing, and visual hierarchy.&rdquo;</blockquote>
-            <div class="review__who"><strong>Marcus Vance</strong><span>Owner, PeakGear Store (Canada)</span><span class="review__meta">Flyer, Social Media Kit &amp; Ad Creatives · January 2018</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">MV</span><div class="review__person"><strong>Marcus Vance</strong><span>Owner, PeakGear Store (Canada)</span><span class="review__meta">Flyer, Social Media Kit &amp; Ad Creatives · January 2018</span></div></div>
           </article>
-          <article class="review reveal">
+<article class="review review--slide" role="group" aria-roledescription="slide" aria-label="12 of 12: Sohel Rana" style="--hue:225">
             <p class="review__stars" aria-label="5 out of 5 stars">★★★★★</p>
             <blockquote>&ldquo;We needed a custom internal portal tailored to our daily workflow. Nayan mapped out the requirements clearly, built a rock-solid web app, and ensured strict access security across user roles.&rdquo;</blockquote>
-            <div class="review__who"><strong>Sohel Rana</strong><span>IT Officer, Padma Logistics</span><span class="review__meta">Custom Project — Internal Web Portal &amp; Role-Based Access · December 2016</span></div>
+            <div class="review__who"><span class="review__avatar" aria-hidden="true">SR</span><div class="review__person"><strong>Sohel Rana</strong><span>IT Officer, Padma Logistics</span><span class="review__meta">Custom Project — Internal Web Portal &amp; Role-Based Access · December 2016</span></div></div>
           </article>
+          </div>
+        </div>
+        <div class="reviews-slider__controls">
+          <button class="reviews-slider__btn" type="button" data-dir="-1" aria-label="Previous review">&#8592;</button>
+          <div class="reviews-slider__dots" role="tablist" aria-label="Choose review"></div>
+          <span class="reviews-slider__counter" aria-live="polite">1 / 12</span>
+          <button class="reviews-slider__btn" type="button" data-dir="1" aria-label="Next review">&#8594;</button>
+        </div>
+        <div class="reviews-slider__progress" aria-hidden="true"><span></span></div>
       </div>
     </div>
   </section>
@@ -3259,6 +3296,76 @@ if (document.readyState === "loading") {
 } else {
   boot();
 }
+
+/* --- reviews slider --- */
+(function(){
+  const slider=document.getElementById('reviews-slider');
+  if(!slider) return;
+  const track=slider.querySelector('.reviews-slider__track');
+  const slides=[...slider.querySelectorAll('.review--slide')];
+  const dotsWrap=slider.querySelector('.reviews-slider__dots');
+  const counter=slider.querySelector('.reviews-slider__counter');
+  const bar=slider.querySelector('.reviews-slider__progress span');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index=0, timer=null, paused=false;
+  const dots=slides.map((_,i)=>{
+    const d=document.createElement('button');
+    d.type='button'; d.className='reviews-slider__dot';
+    d.setAttribute('aria-label','Go to review '+(i+1)+' of '+slides.length);
+    d.addEventListener('click',()=>{go(i);restart();});
+    dotsWrap.appendChild(d); return d;
+  });
+  function render(){
+    track.style.transform='translateX(-'+(index*100)+'%)';
+    slides.forEach((sl,i)=>{sl.setAttribute('aria-hidden', i===index?'false':'true');});
+    dots.forEach((d,i)=>{d.classList.toggle('is-active',i===index);d.setAttribute('aria-current',i===index?'true':'false');});
+    counter.textContent=(index+1)+' / '+slides.length;
+  }
+  function go(i){index=(i+slides.length)%slides.length;render();}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function start(){
+    stop();
+    if(reduced||paused||document.hidden) return;
+    bar.classList.remove('is-running'); void bar.offsetWidth; bar.classList.add('is-running');
+    timer=setInterval(()=>{go(index+1);bar.classList.remove('is-running');void bar.offsetWidth;bar.classList.add('is-running');},5000);
+  }
+  function restart(){start();}
+  function setPaused(v){paused=v;slider.classList.toggle('is-paused',v);if(v){stop();}else{start();}}
+  slider.querySelectorAll('.reviews-slider__btn').forEach(b=>{
+    b.addEventListener('click',()=>{go(index+Number(b.dataset.dir));restart();});
+  });
+  slider.addEventListener('mouseenter',()=>setPaused(true));
+  slider.addEventListener('mouseleave',()=>setPaused(false));
+  slider.addEventListener('focusin',()=>setPaused(true));
+  slider.addEventListener('focusout',e=>{if(!slider.contains(e.relatedTarget))setPaused(false);});
+  slider.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();go(index-1);restart();}
+    if(e.key==='ArrowRight'){e.preventDefault();go(index+1);restart();}
+  });
+  /* mouse wheel: accumulate small deltas (trackpads) and only hijack on a deliberate scroll */
+  let wheelAcc=0, wheelLock=false;
+  slider.addEventListener('wheel',e=>{
+    if(wheelLock){e.preventDefault();return;}
+    wheelAcc+=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+    if(Math.abs(wheelAcc)<50) return; /* let page scroll normally */
+    e.preventDefault();
+    go(index+(wheelAcc>0?1:-1)); restart();
+    wheelAcc=0; wheelLock=true;
+    setTimeout(()=>{wheelLock=false;},750);
+  },{passive:false});
+  /* swipe */
+  let startX=null,startY=null;
+  slider.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;setPaused(true);});
+  slider.addEventListener('pointerup',e=>{
+    if(startX===null) return;
+    const dx=e.clientX-startX, dy=e.clientY-startY;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){go(index+(dx<0?1:-1));}
+    startX=startY=null; setPaused(false); restart();
+  });
+  slider.addEventListener('pointercancel',()=>{startX=startY=null;setPaused(false);});
+  document.addEventListener('visibilitychange',()=>{document.hidden?stop():start();});
+  render(); start();
+})();
 </script>
 </body>
 </html>
