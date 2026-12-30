@@ -1362,6 +1362,18 @@ a.social:hover{
 .footer__logo{width:56px;height:56px;display:block;border-radius:14px;box-shadow:0 16px 36px -14px rgba(88,101,242,.8)}
 .preloader__logo{width:64px;height:64px;display:block;border-radius:16px}
 @media(max-width:640px){.brand__logo{width:34px;height:34px}}
+
+/* --- mobile filter fix --- */
+html,body{overflow-x:clip}
+#projects-list{min-height:0}
+.project.is-last-visible{border-bottom:1px solid var(--border)}
+@media(max-width:640px){
+  .projects-filter{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px;margin-right:calc(-1 * var(--gutter));padding-right:var(--gutter)}
+  .projects-filter::-webkit-scrollbar{display:none}
+  .projects-filter__btn{flex:0 0 auto;padding:9px 15px}
+  .project{padding:34px 0;gap:20px}
+  .project__media{width:100%}
+}
 </style>
 </head>
 <body>
@@ -3182,8 +3194,24 @@ function renderProjects() {
         b.setAttribute("aria-selected", b === btn ? "true" : "false");
       });
       const filter = btn.getAttribute("data-filter");
-      $$(".project", host).forEach((card) => {
+      const cards = $$(".project", host);
+      cards.forEach((card) => {
         card.classList.toggle("is-hidden", filter !== "all" && card.getAttribute("data-group") !== filter);
+        card.classList.remove("is-last-visible");
+      });
+      const visible = cards.filter((c) => !c.classList.contains("is-hidden"));
+      if (visible.length) visible[visible.length - 1].classList.add("is-last-visible");
+      // Clear stale GSAP entrance transforms and recalc scroll triggers,
+      // otherwise sections below keep old positions on mobile.
+      if (window.gsap) {
+        visible.forEach((card) => {
+          gsap.killTweensOf([card, ...card.querySelectorAll(".project__media,.project__body")]);
+          gsap.set([card, ...card.querySelectorAll(".project__media,.project__body")],
+                   { clearProps: "transform,opacity" });
+        });
+      }
+      requestAnimationFrame(() => {
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
       });
     });
   });
